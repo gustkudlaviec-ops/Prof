@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#21151e">
+  <title>Continum — sua aventura de leitura</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="vendor/three.min.js"></script>
+</head>
+<body>
+  <div class="season-sky" aria-hidden="true"><span>🎃</span><span>👻</span><span>🕸️</span><span>🦇</span><span>🍂</span></div>
+  <header class="topbar">
+    <a class="brand" href="#inicio" data-route="inicio" aria-label="Continum início"><span class="brand-mark">C</span><span>Conti<b>num</b><small>LEITURA EM JOGO</small></span></a>
+    <nav class="main-nav" aria-label="Navegação principal"><a href="#inicio" data-route="inicio">Início</a><a href="#biblioteca" data-route="biblioteca">Biblioteca</a><a href="#terror" data-route="terror">Estante sombria</a></nav>
+    <div class="access-toolbar" role="group" aria-label="Acessibilidade"><button id="fontDown" type="button" aria-label="Diminuir texto" title="Diminuir texto">A−</button><button id="fontUp" type="button" aria-label="Aumentar texto" title="Aumentar texto">A+</button><button id="contrastToggle" type="button" aria-pressed="false" aria-label="Alternar alto contraste" title="Alto contraste">◐</button><button id="themeToggle" type="button" aria-pressed="false" aria-label="Alternar modo noturno" title="Modo noturno">☾</button></div>
+    <button class="avatar" id="profileButton" aria-label="Editar nome do perfil">L</button>
+  </header>
+  <main id="inicio">
+    <section class="page-view home-view" id="homeView">
+      <section class="hero">
+        <div class="hero-copy"><p class="eyebrow" id="todayLabel">SUA JORNADA DE HOJE</p><h1>Abra um livro.<br><em>Entre em outro mundo.</em></h1><p class="hero-sub">Cada página soma à sua jornada. Explore sua biblioteca, complete missões e descubra novas histórias.</p><div class="hero-actions"><a class="button primary" href="#biblioteca" data-route="biblioteca">Explorar a biblioteca <span>→</span></a><button class="button ghost" id="openAdd">＋ Adicionar livro</button></div></div>
+        <aside class="daily-card" id="dailyCard"><div class="daily-top"><span class="sun-icon" id="holidayIcon">☼</span><span class="pill" id="holidayTag">SEU DIA</span></div><p class="date-line" id="dateLine"></p><h2 id="holidayTitle">Uma boa hora para ler</h2><p id="holidayDesc">Sua próxima aventura está esperando na estante.</p><button class="pumpkin-portal" id="pumpkinPortal" aria-label="Abrir a estante de terror e suspense"><span>🎃</span><span>Entrar na estante sombria <b>→</b></span></button><div class="daily-deco" aria-hidden="true">❧</div></aside>
+      </section>
+      <section class="progress-panel" aria-label="Progresso de leitura">
+        <div class="level-badge"><span>NV</span><strong id="levelNum">1</strong></div>
+        <div class="progress-main"><div class="progress-heading"><div><p class="eyebrow">EXPERIÊNCIA DE LEITURA</p><h2><span id="ltNum">0</span> <small>LT</small> <span class="progress-of">/ 100 LT para o próximo nível</span></h2></div><div class="streak"><span>🔥</span><b id="streakNum">0</b><small>dias seguidos</small></div></div><div class="xp-track"><div class="xp-fill" id="xpFill"></div><span class="xp-glow"></span></div><div class="progress-foot"><span id="pagesRead">0 páginas lidas no total</span><span id="nextReward">Próximo passe em 5 níveis</span></div></div>
+        <div class="pass-count"><span class="pass-icon">✦</span><b id="passNum">0</b><small>passes</small></div>
+      </section>
+      <section class="goal-panel" aria-label="Metas de leitura"><div class="goal-heading"><div><p class="eyebrow">SEUS DESAFIOS</p><h2>Metas de leitura</h2></div><button class="small-button" id="editGoals">Ajustar metas</button></div><div class="goal-grid"><article><div class="goal-title"><span>☀ Meta diária</span><b><span id="dailyProgress">0</span>/<span id="dailyGoalValue">10</span> páginas</b></div><div class="goal-track"><i id="dailyGoalBar"></i></div><p id="dailyGoalHint">Uma página já é um bom começo.</p></article><article><div class="goal-title"><span>▦ Meta semanal</span><b><span id="weeklyProgress">0</span>/<span id="weeklyGoalValue">50</span> páginas</b></div><div class="goal-track weekly"><i id="weeklyGoalBar"></i></div><p id="weeklyGoalHint">Conteúdo lido nos últimos sete dias.</p></article></div></section>
+      <section class="insight-panel" aria-label="Estatísticas da leitura"><div><p class="eyebrow">SUA JORNADA EM NÚMEROS</p><h2>Pequenos passos, grandes histórias</h2></div><div class="insight-grid"><article><b id="statWeekPages">0</b><span>páginas · 7 dias</span></article><article><b id="statMonthPages">0</b><span>páginas · este mês</span></article><article><b id="statBooksFinished">0</b><span>livros concluídos</span></article><article><b id="statFavGenre">—</b><span>gênero mais lido</span></article><article><b id="statReadingTime">0 min</b><span>tempo de leitura</span></article></div></section>
+      <section class="mission-strip" id="missoes"><div class="mission-icon">✎</div><div class="mission-text"><p class="eyebrow">MISSÃO DE LEITURA</p><h2 id="missionTitle">Sua próxima missão começa ao ler</h2><p id="missionDesc">Leia um livro para desbloquear perguntas sobre as páginas anteriores.</p></div><div class="mission-status" id="missionStatus">AGUARDANDO</div></section>
+      <section class="home-discover"><div><p class="eyebrow">SUA PRÓXIMA AVENTURA</p><h2>Qual história combina com seu momento?</h2><p>Visite as estantes, procure por gênero ou abra o portal de Halloween para uma seleção sombria.</p></div><a class="button ghost" href="#biblioteca" data-route="biblioteca">Ver estantes <span>→</span></a></section>
+      <section class="extras-grid" id="conquistas">
+        <article class="extra-card calendar-card"><div class="extra-heading"><div><p class="eyebrow">CALENDÁRIO DE LEITURA</p><h2>Seu ritmo, dia a dia</h2></div><span class="extra-icon">▦</span></div><div class="week-grid" id="weekGrid"></div><p class="muted" id="calendarHint">Um pouco de leitura todos os dias constrói grandes jornadas.</p></article>
+        <article class="extra-card achievement-card"><div class="extra-heading"><div><p class="eyebrow">COLEÇÃO DE CONQUISTAS</p><h2>Marcos da jornada</h2></div><span class="extra-icon">✧</span></div><div class="achievement-list" id="achievementList"></div></article>
+        <article class="extra-card notes-card"><div class="extra-heading"><div><p class="eyebrow">CADERNO DE LEITURA</p><h2>Uma ideia para guardar</h2></div><span class="extra-icon">✎</span></div><textarea id="notesInput" placeholder="Anote uma frase, ideia ou personagem que quer lembrar..."></textarea><h3 class="quotes-title">Citações salvas</h3><div id="savedQuotes" class="saved-quotes" aria-live="polite"></div><div class="notes-foot"><span>Suas notas ficam salvas neste dispositivo.</span><span id="notesSaved"></span></div></article>
+      </section>
+    </section>
+
+    <section class="page-view library-view" id="libraryView" hidden>
+      <section class="page-intro library-intro"><a class="back-link" href="#inicio" data-route="inicio">← Voltar ao início</a><p class="eyebrow">SUA COLEÇÃO, EM OUTRA PERSPECTIVA</p><h1>A biblioteca <em>ganha vida.</em></h1><p>Explore o salão, gire a câmera e escolha uma lombada. Os livros com selo “PDF integral” abrem o texto completo.</p><div class="library-stats"><span><b id="libraryBookCount">33</b> títulos</span><i></i><span>3 estantes · 15 prateleiras</span><i></i><span>Uma aventura a cada página</span></div>
+<div class="feature-bar" id="featureBar">
+  <button type="button" class="feature-btn" id="btnTour" title="Tour guiado">🎯 Tour</button>
+  <button type="button" class="feature-btn" id="btnShareCode" title="Compartilhar progresso">🔗 Código</button>
+  <button type="button" class="feature-btn" id="btnWeekly" title="Desafio semanal">📅 Desafio</button>
+  <button type="button" class="feature-btn" id="btnSummary" title="Resumo ilustrado">📊 Resumo</button>
+  <button type="button" class="feature-btn" id="btnSecretBook" title="Livro secreto">📕 Secreto</button>
+  <button type="button" class="feature-btn" id="btnHalloweenMissions" title="Missões de Halloween">🎃 Missões</button>
+</div>
+</section>
+      <section class="library3d-section" aria-label="Estante 3D da biblioteca">
+        <div class="library3d-heading"><div><p class="eyebrow">O SALÃO DE LEITURA</p><h2>Escolha sua próxima história</h2></div><span class="scene-help">Arraste para girar · role para aproximar · clique numa lombada</span></div>
+        <div class="library3d-stage" id="library3d"><div class="scene-fallback" id="sceneFallback">A estante 3D precisa de WebGL. Ative a aceleração gráfica do navegador; os livros PDF completos estão abaixo.</div><div class="scene-badge" id="sceneBadge">📚 <span>Livros digitais</span></div><div class="scene-controls" aria-label="Controles da estante 3D"><button type="button" id="sceneLeft" aria-label="Girar estante para a esquerda" title="Girar para a esquerda">↶</button><button type="button" id="sceneRight" aria-label="Girar estante para a direita" title="Girar para a direita">↷</button><span></span><button type="button" id="sceneZoomOut" aria-label="Afastar estante" title="Afastar">−</button><button type="button" id="sceneZoomIn" aria-label="Aproximar estante" title="Aproximar">＋</button>
+<button type="button" id="sceneSitSofa" aria-label="Sentar no sofá" title="Sentar no sofá">🛋</button>
+<button type="button" id="sceneNightMode" aria-label="Modo noite" title="Modo noite na biblioteca">🌙</button>
+<button type="button" id="sceneClimate" aria-label="Clima de leitura" title="Clima de leitura">🌫</button>
+</div>
+<div class="scene-halloween" id="sceneHalloween" aria-hidden="true">🎃</div></div>
+      </section>
+      <section class="shelves-section library-shelves" id="estantes"><div class="section-heading"><div><p class="eyebrow">PRATELEIRAS POR GÊNERO</p><h2>Encontre o próximo favorito</h2></div><label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Buscar livro ou autor" aria-label="Buscar livro ou autor"></label></div><div class="filter-row" id="filters"><button class="filter active" data-filter="Todos">Todos</button><button class="filter" data-filter="Fantasia">Fantasia</button><button class="filter" data-filter="Mistério">Mistério</button><button class="filter" data-filter="Romance">Romance</button><button class="filter" data-filter="Ficção científica">Ficção científica</button><button class="filter" data-filter="Poesia">Poesia</button><button class="filter" data-filter="Aventura">Aventura</button><button class="filter" data-filter="Ensaio">Ensaio</button></div><div id="shelfRoot"></div></section>
+      <footer class="footer"><span>Continum · cada página é um passo.</span><button id="resetButton" title="Apaga o progresso local e reinicia o jogo">Reiniciar progresso</button></footer>
+    </section>
+
+    
+<!-- Feature panels -->
+<div id="tourOverlay" class="tour-overlay" hidden>
+  <div class="tour-card">
+    <p class="eyebrow">TOUR GUIADO</p>
+    <h3 id="tourTitle">Bem-vindo ao Salão</h3>
+    <p id="tourText">Arraste para girar a estante, use a roda do mouse para aproximar e clique numa lombada para ler.</p>
+    <div class="tour-actions">
+      <button type="button" class="small-button" id="tourSkip">Pular</button>
+      <button type="button" class="small-button primary" id="tourNext">Próximo</button>
+    </div>
+    <p class="tour-step" id="tourStep">1 / 5</p>
+  </div>
+</div>
+<div id="sharePanel" class="feature-panel" hidden>
+  <div class="feature-panel-inner">
+    <button type="button" class="modal-close" id="shareClose" aria-label="Fechar">×</button>
+    <p class="eyebrow">CÓDIGO DE PROGRESSO</p>
+    <h3>Compartilhe sua jornada</h3>
+    <p class="muted">Gere um código com seu nível, páginas e badges. Seu amigo pode colar para ver o resumo.</p>
+    <textarea id="shareCodeOut" readonly rows="3" style="width:100%;font-family:monospace;font-size:11px"></textarea>
+    <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">
+      <button type="button" class="small-button primary" id="shareGenerate">Gerar código</button>
+      <button type="button" class="small-button" id="shareCopy">Copiar</button>
+    </div>
+    <hr style="margin:14px 0;border:none;border-top:1px solid var(--line)">
+    <p class="muted">Colar código de um amigo:</p>
+    <input id="shareCodeIn" type="text" placeholder="Cole o código aqui" style="width:100%;padding:8px;border-radius:8px;border:1px solid var(--line)">
+    <button type="button" class="small-button" id="shareImport" style="margin-top:8px">Ver resumo</button>
+    <pre id="shareImportResult" style="font-size:11px;margin-top:10px;white-space:pre-wrap"></pre>
+  </div>
+</div>
+<div id="weeklyPanel" class="feature-panel" hidden>
+  <div class="feature-panel-inner">
+    <button type="button" class="modal-close" id="weeklyClose" aria-label="Fechar">×</button>
+    <p class="eyebrow">DESAFIO SEMANAL</p>
+    <h3>Meta coletiva de páginas</h3>
+    <p>Meta da semana: <b id="weeklyTarget">500</b> páginas (comunidade simulada)</p>
+    <div class="reader-progress" style="margin:12px 0"><i id="weeklyBar" style="width:0%"></i></div>
+    <p><span id="weeklyCurrent">0</span> / <span id="weeklyTarget2">500</span> páginas · você contribuiu <b id="weeklyYours">0</b></p>
+    <p class="muted" id="weeklyHint">Continue lendo para avançar a barra coletiva.</p>
+  </div>
+</div>
+<div id="summaryPanel" class="feature-panel" hidden>
+  <div class="feature-panel-inner">
+    <button type="button" class="modal-close" id="summaryClose" aria-label="Fechar">×</button>
+    <p class="eyebrow">RESUMO ILUSTRADO</p>
+    <h3 id="summaryTitle">Seu período</h3>
+    <div id="summaryBody" class="summary-grid"></div>
+  </div>
+</div>
+<div id="halloweenMissionsPanel" class="feature-panel" hidden>
+  <div class="feature-panel-inner">
+    <button type="button" class="modal-close" id="hmClose" aria-label="Fechar">×</button>
+    <p class="eyebrow">MISSÕES DE HALLOWEEN</p>
+    <h3>Desafios do salão sombrio</h3>
+    <ul id="hmList" class="hm-list"></ul>
+    <p class="muted" id="hmHint">Clique nos objetos 3D ou complete as ações listadas.</p>
+  </div>
+</div>
+<section class="page-view terror-view" id="terrorView" hidden>
+      <section class="terror-hero"><a class="back-link" href="#biblioteca" data-route="biblioteca">← Voltar às estantes</a><div class="terror-copy"><p class="eyebrow">PORTAL DE HALLOWEEN · LUZES BAIXAS, HISTÓRIAS ACESAS</p><h1>Entre se tiver <em>coragem.</em></h1><p>Suspense, casas inquietas e mistérios para ler à noite — sem gore, só aquela sensação de que algo está prestes a acontecer.</p><span class="terror-note">Nesta seleção, “amostra” indica que o livro ainda não tem PDF completo incluído.</span></div><div class="haunted-moon" aria-hidden="true"><span>☾</span><i>🦇</i><b>🎃</b></div></section>
+      <section class="terror3d-section"><div class="section-heading"><div><p class="eyebrow">ESTANTE SOMBRIA · CENÁRIO 3D</p><h2>A biblioteca da meia-noite</h2><p class="muted">Gire a estante. Os medalhões se iluminam conforme você conquista distintivos.</p></div></div><div id="terror3dStage" class="terror3d-stage"><div id="terror3dFallback" class="terror3d-fallback">Ative o WebGL do navegador para ver a estante 3D. Os distintivos e livros também estão listados logo abaixo.</div></div><div class="terror3d-caption"><span>Arraste para girar · role para aproximar · clique em uma lombada</span><span>Os medalhões exibem o seu progresso de Halloween</span></div></section>
+      <section class="terror-shelf-section"><div class="section-heading"><div><p class="eyebrow">A COLEÇÃO SOMBRIA</p><h2>Suspense para virar a página</h2><p class="muted">Escolha uma capa para ver detalhes e começar uma amostra.</p></div><span class="terror-count" id="terrorCount">0 histórias</span></div><div class="terror-shelf-frame"><div class="terror-shelf-top"><span>ARQUIVO DA MEIA-NOITE</span><span>✦ ✧ ✦</span></div><div id="terrorRoot" class="terror-book-grid"></div><div class="shelf-wood"></div></div></section>
+      <section class="badge-vault" aria-label="Distintivos de Halloween"><div class="section-heading"><div><p class="eyebrow">RELICÁRIO DA MEIA-NOITE · SUA JORNADA SOMBRIA</p><h2>Conquistas &amp; distintivos</h2><p class="muted">Cada medalha conquistada também aparece como um troféu no cenário 3D.</p></div><span class="badge-count" id="badgeCount">0/8 conquistados</span></div><div id="badgeGrid" class="badge-grid"></div></section>
+      <section class="terror-bottom"><span>🕯️</span><p>Apague as luzes se quiser. Deixe uma acesa para encontrar o caminho de volta.</p><a href="#biblioteca" data-route="biblioteca">Ver toda a biblioteca →</a></section>
+      <footer class="footer"><span>Continum · cada página é um passo.</span><button id="resetButtonTerror" title="Apaga o progresso local e reinicia o jogo">Reiniciar progresso</button></footer>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="modal" hidden><section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><button class="modal-close" id="modalClose" aria-label="Fechar">×</button><div id="modalBody"></div></section></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="vendor/pdf.min.js"></script>
+  <script src="book-animation.js"></script>
+  <script src="app.js"></script>
+  <script src="library3d.js"></script>
+  <script src="terror3d.js"></script>
+</body>
+</html>
